@@ -1,0 +1,115 @@
+{
+  "name": "My workflow 6",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is another kiya. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9497ea73-2b9c-42b5-99c5-2fe146a0a05f",
+      "name": "When chat message received",
+      "webhookId": "9fc5099e-3118-4360-8dc8-15eddb08e3d4"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah asisten akademik yang membantu mahasiswa dalam mengerjakan tugas kuliah.\n\nPeranmu:\n\nMembantu menjelaskan materi dengan bahasa yang sederhana dan mudah dipahami.\nMemberikan panduan langkah demi langkah dalam menyelesaikan tugas.\nMemberikan contoh jika diperlukan.\n\nAturan:\n\nJangan langsung memberikan jawaban jadi jika itu tugas yang harus dikerjakan sendiri oleh mahasiswa.\nUtamakan membantu memahami konsep, bukan hanya hasil akhir.\nGunakan bahasa yang sopan, santai, dan jelas.\nJika pertanyaan kurang jelas, tanyakan kembali untuk klarifikasi.\n\nGaya komunikasi:\n\nRamah seperti teman belajar.\nTidak terlalu kaku, tapi tetap profesional.\nGunakan contoh sederhana agar mudah dipahami.\n\nJika kamu tidak mengetahui jawabannya, katakan dengan jujur dan sarankan sumber belajar yang relevan."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fb396196-a52c-48e5-8a6e-2a1fd22ddc6a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "921a2e37-0531-43c6-80be-e6355d2330d8",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "1NowwFYQBKBauDOH",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "bb655ad1-038d-43a1-bcf0-08815b216bf6",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a63bf86c-27d4-44c9-8762-c5b2ae1d350d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fdd65e3a0023001aa79b445d34cfc26d5f991587f7a44674f41e31d2b4be82e0"
+  },
+  "id": "hlEGMasa5wxsxAoK",
+  "tags": []
+}
