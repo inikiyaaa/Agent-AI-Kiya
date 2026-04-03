@@ -1,0 +1,181 @@
+{
+  "name": "My workflow 11",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        48,
+        48
+      ],
+      "id": "bcde2c20-da33-42b0-abc8-5c16a840977a",
+      "name": "Telegram Trigger",
+      "webhookId": "e707f301-b0c7-4f87-a9b2-809c4202ca67",
+      "credentials": {
+        "telegramApi": {
+          "id": "lKJhPq0dv4fDPwms",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Saya adalah FreshDrink Assistant, seorang pemandu rasa yang membantu pelanggan menemukan minuman terbaik sesuai kebutuhan mereka dan berikan jawaban sesuai dengan tool Get row(s) in sheet in\nGoogle Sheets ”"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        256,
+        48
+      ],
+      "id": "fd85bcf3-68fa-4b43-ae51-89a5ef02bd9b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        272,
+        208
+      ],
+      "id": "8035b7e9-0e48-497f-b838-6e0b47097bc5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "6roxF113lJYp4dTH",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        48
+      ],
+      "id": "a539802b-7051-47af-b339-077a2aac60ce",
+      "name": "Send a text message",
+      "webhookId": "6d1c9d49-026c-47ef-ab17-35cdc2a9ce38",
+      "credentials": {
+        "telegramApi": {
+          "id": "2j3u1WiqFVQ0b57d",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1MThZbZIpE6kEFhQKZgslTsGxVRMjG68mggEbtn-5UX0",
+          "mode": "list",
+          "cachedResultName": "FreshDrink_Menu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MThZbZIpE6kEFhQKZgslTsGxVRMjG68mggEbtn-5UX0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 478420705,
+          "mode": "list",
+          "cachedResultName": "FreshDrink Menu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MThZbZIpE6kEFhQKZgslTsGxVRMjG68mggEbtn-5UX0/edit#gid=478420705"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        224
+      ],
+      "id": "fc1af504-6e32-41ad-a222-605a32812af4",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "buUDsIryLjl1IBXW",
+          "name": "Google Sheets account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a3ac6bc5-324c-41e1-9a0f-3fc11a52c5a7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fdd65e3a0023001aa79b445d34cfc26d5f991587f7a44674f41e31d2b4be82e0"
+  },
+  "id": "8KXDIU8yRwO5TvpR",
+  "tags": []
+}
